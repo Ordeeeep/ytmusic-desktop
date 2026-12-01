@@ -58,6 +58,14 @@ Os arquivos `.exe` (instalador NSIS e executável portátil) serão gerados na p
 
 ---
 
+## Anúncios
+
+O aplicativo abre o site oficial do YouTube Music e não inclui um bloqueador de anúncios. Filtros DNS podem bloquear alguns anúncios servidos por domínios separados, mas não removem anúncios inseridos no próprio fluxo de áudio do YouTube Music. Como a reprodução e os anúncios podem compartilhar a mesma infraestrutura, bloquear esses endereços pode causar falhas no player; por isso, o projeto não altera o DNS nem promete remover anúncios de músicas.
+
+Para ouvir sem anúncios, use uma assinatura YouTube Music Premium na sua conta. A disponibilidade e os benefícios da assinatura dependem do país e dos termos atuais do YouTube.
+
+---
+
 ## Estrutura do projeto
 
 ```text
@@ -85,6 +93,8 @@ ytmusic-desktop/
 ## Limitações conhecidas
 
 - **Login com conta Google no Electron**: o Google restringe o login em `accounts.google.com` dentro de WebViews embutidos para algumas contas por política de segurança ("Esse navegador ou app pode não ser seguro"). Caso isso ocorra com sua conta, o uso sem login funciona normalmente, ou você pode abrir o YouTube Music como aplicativo dedicado pelo Chrome/Edge (`--app=https://music.youtube.com`) para utilizar sua sessão autenticada e assinatura do YouTube Music Premium.
+
+- **Serviço de terceiros**: este aplicativo é um cliente não oficial e depende do site e dos serviços do YouTube Music, que podem mudar sem aviso. O projeto não é afiliado, endossado ou patrocinado pelo Google ou pelo YouTube.
 
 ---
 
