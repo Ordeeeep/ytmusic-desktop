@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Configurações</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      background: #141414;
+      color: #f3f3f3;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    header {
+      height: 44px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      -webkit-app-region: drag;
+    }
+
+    header h1 {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .close-btn {
+      -webkit-app-region: no-drag;
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: #bbb;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    main {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .section {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-title {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #9e9e9e;
+      font-weight: 600;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .row-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .row-title {
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .row-desc {
+      font-size: 11.5px;
+      color: #999;
+    }
+
+    select, input[type="text"] {
+      background: #1f1f1f;
+      color: #f3f3f3;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    select:focus, input[type="text"]:focus {
+      border-color: #1db954;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      user-select: text;
+    }
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #1db954;
+      cursor: pointer;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: #888;
+      line-height: 1.4;
+    }
+
+    footer {
+      padding: 12px 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: none;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: #1db954;
+      color: #000;
+    }
+
+    .btn-primary:hover {
+      background: #1ed760;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Configurações — YouTube Music Desktop</h1>
+    <button class="close-btn" id="closeBtn" title="Fechar">✕</button>
+  </header>
+
+  <main>
+    <div class="section">
+      <div class="section-title">Comportamento &amp; Bandeja</div>
+      <label class="row">
+        <div class="row-text">
+          <span class="row-title">Minimizar para a bandeja ao fechar</span>
+          <span class="row-desc">Continua tocando em segundo plano no System Tray</span>
+        </div>
+        <input type="checkbox" id="minimizeToTray" />
+      </label>
+
+      <label class="row">
+        <div class="row-text">
+          <span class="row-title">Iniciar minimizado na bandeja</span>
+          <span class="row-desc">Abre o app oculto na bandeja do Windows</span>
+        </div>
+        <input type="checkbox" id="startMinimized" />
+      </label>
+
+      <label class="row">
+        <div class="row-text">
+          <span class="row-title">Mini-Player sempre no topo</span>
+          <span class="row-desc">Mantém o mini-player visível acima de outros apps</span>
+        </div>
+        <input type="checkbox" id="alwaysOnTopMini" />
+      </label>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Aparência</div>
+      <div class="row">
+        <div class="row-text">
+          <span class="row-title">Tema visual</span>
+          <span class="row-desc">Personaliza cores e barra de progresso</span>
+        </div>
+        <select id="theme">
+          <option value="spotify-dark">Spotify Dark</option>
+          <option value="default">YouTube Music Padrão</option>
+          <option value="amoled-black">AMOLED Preto Puro</option>
+          <option value="midnight-blue">Midnight Blue</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Discord Rich Presence</div>
+      <label class="row">
+        <div class="row-text">
+          <span class="row-title">Mostrar música no Discord</span>
+          <span class="row-desc">Exibe faixa atual e artista no seu perfil</span>
+        </div>
+        <input type="checkbox" id="discordRpcEnabled" />
+      </label>
+
+      <div>
+        <input type="text" id="discordClientId" placeholder="Discord Application Client ID (ex: 123456789012345678)" />
+        <p class="hint" style="margin-top: 6px;">
+          Crie um app gratuito em <strong>discord.com/developers/applications</strong> e cole o <em>Application ID</em> acima para ativar o status no Discord.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <button class="btn btn-primary" id="saveBtn">Salvar e Fechar</button>
+  </footer>
+
+  <script>
+    async function load() {
+      const s = await window.ytmDesktop.getSettings();
+      document.getElementById('minimizeToTray').checked = s.minimizeToTray;
+      document.getElementById('startMinimized').checked = s.startMinimized;
+      document.getElementById('alwaysOnTopMini').checked = s.alwaysOnTopMini;
+      document.getElementById('theme').value = s.theme;
+      document.getElementById('discordRpcEnabled').checked = s.discordRpcEnabled;
+      document.getElementById('discordClientId').value = s.discordClientId || '';
+    }
+
+    async function saveAndClose() {
+      await window.ytmDesktop.updateSettings({
+        minimizeToTray: document.getElementById('minimizeToTray').checked,
+        startMinimized: document.getElementById('startMinimized').checked,
+        alwaysOnTopMini: document.getElementById('alwaysOnTopMini').checked,
+        theme: document.getElementById('theme').value,
+        discordRpcEnabled: document.getElementById('discordRpcEnabled').checked,
+        discordClientId: document.getElementById('discordClientId').value.trim(),
+      });
+      window.ytmDesktop.closeSettings();
+    }
+
+    document.getElementById('saveBtn').addEventListener('click', saveAndClose);
+    document.getElementById('closeBtn').addEventListener('click', () => window.ytmDesktop.closeSettings());
+    load();
+  </script>
+</body>
+</html>
